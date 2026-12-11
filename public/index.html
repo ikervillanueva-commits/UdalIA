@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gorliz · UdalIA</title>
+  <meta name="description" content="Explora los datos oficiales de Gorliz en UdalIA.">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/panel.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="/">Udal<span>IA</span></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#general">General</a>
+        <a href="#poblacion">Población</a>
+        <a href="#vivienda">Vivienda</a>
+        <a href="#empleo-economia">Empleo y economía</a>
+        <a href="#educacion">Educación</a>
+        <a href="#medio-ambiente">Medio ambiente</a>
+        <a href="#movilidad">Movilidad</a>
+        <a href="#cultura-equipamientos">Cultura y equipamientos</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="dashboard" id="general" aria-labelledby="dashboard-title">
+      <div class="dashboard-heading">
+        <h1 id="dashboard-title">General</h1>
+        <a class="button" href="#asistente/general">Asistente</a>
+      </div>
+      <div id="dashboard-metrics" class="dashboard-grid"></div>
+      <div id="general-detail" class="dashboard-detail"></div>
+    </section>
+    <section id="vivienda" class="dashboard" aria-labelledby="housing-title" hidden>
+      <div class="dashboard-heading">
+        <h1 id="housing-title">Vivienda</h1>
+        <a class="button" href="#asistente/vivienda">Asistente</a>
+      </div>
+      <div id="housing-metrics" class="dashboard-grid"></div>
+      <aside class="housing-definitions" aria-label="Definiciones de uso de la vivienda">
+        <p><strong>Vacías (INE).</strong> Se identifican a partir del suministro y consumo eléctrico en el Censo de 2021.</p>
+        <p><strong>No principales (Eustat).</strong> Incluyen viviendas de temporada, turísticas y vacías.</p>
+        <p><strong>Sin personas empadronadas (Ayuntamiento).</strong> Se identifican en el padrón de Gorliz. Pueden estar en uso.</p>
+      </aside>
+      <div id="housing-detail" class="dashboard-detail"></div>
+    </section>
+    <section id="tema" class="dashboard" aria-labelledby="theme-title" hidden>
+      <div class="dashboard-heading">
+        <h1 id="theme-title"></h1>
+        <a id="theme-assistant" class="button" href="#asistente">Asistente</a>
+      </div>
+      <div id="theme-metrics" class="dashboard-grid"></div>
+      <div id="theme-detail" class="dashboard-detail"></div>
+    </section>
+    <section id="asistente" class="dashboard" aria-labelledby="assistant-title" hidden>
+      <div class="dashboard-heading">
+        <p class="eyebrow">GESTIÓN MUNICIPAL</p>
+        <h1 id="assistant-title">Asistente municipal</h1>
+        <p>Consulta cualquier tema del catálogo, analiza su evolución o compara Gorliz con los municipios cercanos.</p>
+        <a id="assistant-back" class="indicator-back" hidden></a>
+      </div>
+      <div class="card municipal-assistant">
+        <form id="assistant-form">
+          <label for="assistant-question">Tu pregunta</label>
+          <textarea id="assistant-question" rows="2" maxlength="800" required
+            placeholder="¿Cómo ha cambiado la población de Gorliz y Plentzia desde 2020?"></textarea>
+          <div class="assistant-actions">
+            <button type="submit" class="button" id="assistant-send">Consultar</button>
+            <small>Cuando la IA está activa, la pregunta se envía a OpenRouter. Usa información pública.</small>
+          </div>
+        </form>
+        <div class="assistant-examples" role="group" aria-labelledby="assistant-examples-title">
+          <h2 id="assistant-examples-title">Preguntas sugeridas</h2>
+          <div id="assistant-examples" class="subtopics"></div>
+        </div>
+        <p id="assistant-status" role="status"></p>
+        <div id="assistant-results" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="explorar" class="dashboard" aria-labelledby="explorer-title" hidden>
+      <div class="dashboard-heading">
+        <h1 id="explorer-title">Indicadores</h1>
+      </div>
+      <div class="topic-browser">
+        <div id="topics" class="topics" role="group" aria-label="Temas"></div>
+        <div class="topic-content" id="topic-content" role="group" aria-labelledby="subtopics-title">
+          <h3 id="subtopics-title">Población</h3>
+          <div id="subtopics" class="subtopics"></div>
+        </div>
+      </div>
+      <div class="card catalog">
+        <div class="catalog-filters" aria-label="Buscar y filtrar">
+          <div>
+          <label for="query">Buscar indicador</label>
+          <input id="query" type="search" placeholder="Población, empleo, vivienda…" maxlength="120">
+          </div>
+          <div>
+          <label for="source">Fuente</label>
+          <select id="source">
+            <option value="">Todas las fuentes</option>
+            <option>INE</option><option>Eustat</option><option>Udalmap</option>
+            <option>Ayuntamiento de Gorliz</option><option>Gobierno Vasco</option><option>MIVAU</option>
+          </select>
+          </div>
+        </div>
+        <p class="result-count" id="result-count" role="status"></p>
+        <ul id="results"></ul>
+      </div>
+    </section>
+    <section id="indicador" class="dashboard indicator-dashboard" aria-labelledby="indicator-title" hidden>
+      <div class="dashboard-heading">
+        <a class="indicator-back" href="#explorar">← Indicadores</a>
+        <h1 id="indicator-title" tabindex="-1">Indicador</h1>
+      </div>
+      <div id="indicator-summary" class="dashboard-grid" hidden>
+        <div class="metric indicator-stat">
+          <span class="metric-name">Último dato de Gorliz</span>
+          <strong id="indicator-latest"></strong>
+          <small id="indicator-latest-period"></small>
+        </div>
+        <div class="metric indicator-stat">
+          <span class="metric-name">Cambio respecto al dato anterior</span>
+          <strong id="indicator-change"></strong>
+          <small id="indicator-change-period"></small>
+        </div>
+        <div class="metric indicator-stat">
+          <span class="metric-name">Municipios cercanos con datos</span>
+          <strong id="indicator-coverage"></strong>
+          <small id="indicator-coverage-period"></small>
+        </div>
+      </div>
+      <div id="indicator-detail" class="dashboard-detail">
+        <article class="card detail" id="series-detail" aria-labelledby="series-title">
+          <div class="series-header">
+            <div>
+              <p class="eyebrow" id="series-source">INE</p>
+              <h3 id="series-title" tabindex="-1">Población total</h3>
+            </div>
+            <div class="series-actions">
+              <a id="open-indicator" class="secondary-button" hidden>Ver cuadro del indicador</a>
+              <a id="download" class="button" hidden>Descargar CSV de Gorliz</a>
+            </div>
+          </div>
+          <p id="series-status" role="status">Cargando la serie…</p>
+          <p id="series-note" class="series-note" hidden></p>
+          <div id="series-data" hidden>
+            <fieldset class="compare-picker">
+              <legend>Comparar con Gorliz</legend>
+              <div id="compare-options"></div>
+              <p id="compare-status" role="status"></p>
+            </fieldset>
+            <section class="change-panel" aria-labelledby="change-title">
+              <h4 id="change-title">Cambios en el mismo periodo</h4>
+              <div id="change-controls" class="change-controls" hidden>
+                <label for="change-start">Desde <select id="change-start"></select></label>
+                <label for="change-end">Hasta <select id="change-end"></select></label>
+                <label for="change-mode">Medir cambio en
+                  <select id="change-mode">
+                    <option value="absolute">Unidad del indicador</option>
+                    <option value="relative">Porcentaje sobre el valor inicial</option>
+                  </select>
+                </label>
+              </div>
+              <p id="change-status" role="status"></p>
+              <div id="change-results" class="table-scroll" role="region" aria-label="Cambios por municipio" tabindex="0" hidden>
+                <table>
+                  <thead><tr>
+                    <th scope="col">Municipio</th>
+                    <th scope="col" id="change-start-heading">Inicial</th>
+                    <th scope="col" id="change-end-heading">Final</th>
+                    <th scope="col">Cambio</th>
+                    <th scope="col">Diferencia con el cambio de Gorliz</th>
+                  </tr></thead>
+                  <tbody id="change-rows"></tbody>
+                </table>
+              </div>
+            </section>
+            <figure>
+              <figcaption id="selected-point" aria-live="polite"></figcaption>
+              <canvas id="chart" aria-hidden="true"></canvas>
+              <label class="period-control" for="period">Periodo <select id="period"></select></label>
+              <ul id="chart-legend" class="chart-legend"></ul>
+            </figure>
+            <section id="level-panel" class="change-panel" aria-labelledby="level-title" hidden>
+              <h4 id="level-title">Comparación en el periodo seleccionado</h4>
+              <div class="table-scroll" role="region" aria-label="Valores por municipio" tabindex="0">
+                <table>
+                  <thead><tr>
+                    <th scope="col">Municipio</th>
+                    <th scope="col" id="level-period">Valor</th>
+                    <th scope="col">Diferencia con Gorliz</th>
+                  </tr></thead>
+                  <tbody id="level-rows"></tbody>
+                </table>
+              </div>
+            </section>
+            <div class="series-meta"><a id="reference">Fuente oficial</a><span id="retrieved"></span></div>
+            <details>
+              <summary>Ver tabla de Gorliz</summary>
+              <table>
+                <thead><tr><th scope="col">Periodo</th><th scope="col">Valor</th></tr></thead>
+                <tbody id="observations"></tbody>
+              </table>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">UdalIA · Observatorio municipal independiente</footer>
+</body>
+</html>

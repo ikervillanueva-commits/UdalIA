@@ -1,0 +1,16 @@
+{
+  "name": "udalia",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Observatorio municipal abierto para Gorliz",
+  "scripts": {
+    "dev": "node scripts/serve.js",
+    "test": "node src/connectors/connectors.test.js",
+    "validate:sources": "node scripts/validate-sources.js",
+    "build:catalog": "node scripts/build-catalog.js"
+  },
+  "engines": {
+    "node": ">=20.18.3"
+  }
+}
