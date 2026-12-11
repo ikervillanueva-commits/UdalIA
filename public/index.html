@@ -2,17 +2,22 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102d54">
   <title>Gorliz · UdalIA</title>
   <meta name="description" content="Explora los datos oficiales de Gorliz en UdalIA.">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/udalia-192.png">
+  <link rel="apple-touch-icon" href="/icons/udalia-192.png">
   <script type="module" src="/panel.js"></script>
 </head>
 <body>
   <header class="masthead">
     <div class="wrap bar">
       <a class="brand" href="/">Udal<span>IA</span></a>
-      <nav class="main-nav" aria-label="Navegación principal">
+      <button id="nav-toggle" type="button" class="nav-toggle" aria-controls="primary-nav" aria-expanded="false">Secciones</button>
+      <nav id="primary-nav" class="main-nav" aria-label="Navegación principal">
         <a href="#general">General</a>
         <a href="#poblacion">Población</a>
         <a href="#vivienda">Vivienda</a>
@@ -151,6 +156,12 @@
               <div id="compare-options"></div>
               <p id="compare-status" role="status"></p>
             </fieldset>
+            <figure>
+              <figcaption id="selected-point" aria-live="polite"></figcaption>
+              <canvas id="chart" aria-hidden="true"></canvas>
+              <label class="period-control" for="period">Periodo <select id="period"></select></label>
+              <ul id="chart-legend" class="chart-legend"></ul>
+            </figure>
             <section class="change-panel" aria-labelledby="change-title">
               <h4 id="change-title">Cambios en el mismo periodo</h4>
               <div id="change-controls" class="change-controls" hidden>
@@ -177,12 +188,6 @@
                 </table>
               </div>
             </section>
-            <figure>
-              <figcaption id="selected-point" aria-live="polite"></figcaption>
-              <canvas id="chart" aria-hidden="true"></canvas>
-              <label class="period-control" for="period">Periodo <select id="period"></select></label>
-              <ul id="chart-legend" class="chart-legend"></ul>
-            </figure>
             <section id="level-panel" class="change-panel" aria-labelledby="level-title" hidden>
               <h4 id="level-title">Comparación en el periodo seleccionado</h4>
               <div class="table-scroll" role="region" aria-label="Valores por municipio" tabindex="0">

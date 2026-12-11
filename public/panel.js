@@ -285,7 +285,7 @@ function drawChart() {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
   if (!width || !height) return;
-  const scale = window.devicePixelRatio || 1;
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.round(width * scale);
   canvas.height = Math.round(height * scale);
   const ctx = canvas.getContext("2d");
@@ -894,6 +894,25 @@ $("change-end").addEventListener("change", () => {
   renderChanges();
 });
 $("change-mode").addEventListener("change", renderChanges);
+$("nav-toggle").addEventListener("click", () => {
+  const toggle = $("nav-toggle");
+  toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+});
+$("primary-nav").addEventListener("click", (event) => {
+  if (!event.target.closest("a")) return;
+  const toggle = $("nav-toggle");
+  if (toggle.getAttribute("aria-expanded") === "true") {
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.focus({ preventScroll: true });
+  }
+});
+$("primary-nav").addEventListener("keydown", (event) => {
+  const toggle = $("nav-toggle");
+  if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.focus();
+  }
+});
 new ResizeObserver(drawChart).observe($("chart"));
 loadDashboard($("dashboard-metrics"), dashboardMetrics);
 window.addEventListener("hashchange", showView);

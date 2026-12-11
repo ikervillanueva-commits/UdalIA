@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "UdalIA",
+  "short_name": "UdalIA",
+  "description": "Cuadros de mando municipales de Gorliz",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f1f6fc",
+  "theme_color": "#102d54",
+  "icons": [
+    { "src": "/icons/udalia-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/udalia-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

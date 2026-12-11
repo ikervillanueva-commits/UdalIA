@@ -16,6 +16,8 @@ El catálogo se genera con `npm run build:catalog`. El panel muestra su recuento
 
 Ejecuta `npm run dev` y abre [el panel de Gorliz](http://127.0.0.1:8787/). Incluye el resumen de población, un buscador por texto y fuente, un gráfico con selección de periodo, una tabla de valores y la descarga en CSV.
 
+En móvil, **Secciones** abre los cuadros de mando. El comparador presenta el gráfico antes de las tablas, que se pueden desplazar lateralmente. El sitio incluye un manifiesto e iconos para añadir UdalIA a la pantalla de inicio desde un navegador compatible.
+
 El cuadro de mando municipal destaca cinco indicadores con su último dato, fuente y cambio respecto a la observación anterior. Cada tarjeta abre la serie correspondiente. Una ficha puede mostrar periodos distintos de los de otra ficha.
 
 La cabecera da acceso a un cuadro de mando por tema: [Población](http://127.0.0.1:8787/#poblacion), [Vivienda](http://127.0.0.1:8787/#vivienda), [Empleo y economía](http://127.0.0.1:8787/#empleo-economia), [Educación](http://127.0.0.1:8787/#educacion), [Medio ambiente](http://127.0.0.1:8787/#medio-ambiente), [Movilidad](http://127.0.0.1:8787/#movilidad) y [Cultura y equipamientos](http://127.0.0.1:8787/#cultura-equipamientos). Selecciona una tarjeta para cambiar el indicador del gráfico y del comparador.
@@ -28,7 +30,7 @@ El [catálogo de indicadores](http://127.0.0.1:8787/#explorar) está disponible 
 
 El botón bajo el título de cada cuadro de mando abre el mismo [asistente municipal](http://127.0.0.1:8787/#asistente). Al abrirlo desde un cuadro, como [Vivienda](http://127.0.0.1:8787/#asistente/vivienda), ofrece sugerencias de ese tema. El tema sirve de contexto para interpretar preguntas ambiguas con `openrouter/free` y la consulta tiene acceso a todo el catálogo. El servidor usa las series oficiales para componer los valores, los periodos y las referencias. Los huecos aparecen como **Sin dato**. Si falta la clave o el servicio de IA falla, el panel identifica la respuesta como consulta directa al catálogo.
 
-Para activar la IA en local, guarda `OPENROUTER_API_KEY=...` en `.dev.vars` en la raíz y reinicia `npm run dev`. Ese archivo está excluido de Git. Para Cloudflare, configura `OPENROUTER_API_KEY` como secreto del Worker. Si se publica para uso interno, protege el acceso al panel y a la API mediante el control de acceso de la organización antes de habilitar el secreto.
+Para activar la IA en local, guarda `OPENROUTER_API_KEY=...` en `.dev.vars` en la raíz y reinicia `npm run dev`. Ese archivo está excluido de Git. En un despliegue público, el asistente puede responder desde el catálogo sin clave. Antes de habilitar una clave en Cloudflare, limita las peticiones a la ruta del asistente para proteger la cuota de OpenRouter.
 
 En **Comparar con Gorliz** se puede añadir Plentzia, Barrika, Sopela, Lemoiz, Getxo y Berango al gráfico del indicador seleccionado. El CSV incluye Gorliz y los municipios seleccionados, con una fila por municipio y periodo disponible. La tabla del panel corresponde a Gorliz. Las series de comparación se actualizan con el mismo comando que el catálogo.
 

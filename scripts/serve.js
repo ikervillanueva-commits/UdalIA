@@ -14,6 +14,9 @@ const assets = new Map([
   ["/index.html", ["index.html", "text/html"]],
   ["/panel.js", ["panel.js", "text/javascript"]],
   ["/styles.css", ["styles.css", "text/css"]],
+  ["/manifest.webmanifest", ["manifest.webmanifest", "application/manifest+json"]],
+  ["/icons/udalia-192.png", ["icons/udalia-192.png", "image/png"]],
+  ["/icons/udalia-512.png", ["icons/udalia-512.png", "image/png"]],
 ]);
 createServer(async (req, res) => {
   try {
@@ -22,7 +25,7 @@ createServer(async (req, res) => {
     if (asset && (req.method === "GET" || req.method === "HEAD")) {
       const [filename, mime] = asset;
       const body = await readFile(new URL(`../public/${filename}`, import.meta.url));
-      res.writeHead(200, { "content-type": `${mime}; charset=utf-8` });
+      res.writeHead(200, { "content-type": mime.startsWith("image/") ? mime : `${mime}; charset=utf-8` });
       res.end(req.method === "HEAD" ? undefined : body);
       return;
     }
